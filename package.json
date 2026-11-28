@@ -1,5 +1,5 @@
 {
-  "name": "@ianhan/sanity-plugin-art-grid",
+  "name": "@ihansson/sanity-plugin-art-grid",
   "version": "0.1.0",
   "description": "Art-directed bento and collage grids for Sanity Studio: a drag-and-span layout field with per-breakpoint reflow, controlled overlap, and a typed React renderer.",
   "keywords": [
@@ -11,11 +11,11 @@
     "react",
     "css-grid"
   ],
-  "homepage": "https://ianhan.github.io/sanity-plugin-art-grid/",
-  "bugs": "https://github.com/ianhan/sanity-plugin-art-grid/issues",
+  "homepage": "https://github.com/ihansson/sanity-plugin-art-grid",
+  "bugs": "https://github.com/ihansson/sanity-plugin-art-grid/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ianhan/sanity-plugin-art-grid.git"
+    "url": "git+https://github.com/ihansson/sanity-plugin-art-grid.git"
   },
   "license": "MIT",
   "author": "Ian Hansson",
@@ -45,8 +45,6 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "demo": "vite --config demo/vite.config.ts",
-    "demo:build": "vite build --config demo/vite.config.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

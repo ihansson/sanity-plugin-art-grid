@@ -16,7 +16,7 @@ export type ArtGridPluginOptions = ArtGridTypeOptions;
  * ```
  */
 export const artGrid = definePlugin<ArtGridPluginOptions>((options) => ({
-  name: "@ianhan/sanity-plugin-art-grid",
+  name: "@ihansson/sanity-plugin-art-grid",
   schema: {
     types: [artGridPlacementType, artGridTileLayoutType, defineArtGridType(options)],
   },
