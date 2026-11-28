@@ -1,0 +1,108 @@
+{
+  "name": "@ianhan/sanity-plugin-art-grid",
+  "version": "0.1.0",
+  "description": "Art-directed bento and collage grids for Sanity Studio: a drag-and-span layout field with per-breakpoint reflow, controlled overlap, and a typed React renderer.",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "grid",
+    "bento",
+    "layout",
+    "react",
+    "css-grid"
+  ],
+  "homepage": "https://ianhan.github.io/sanity-plugin-art-grid/",
+  "bugs": "https://github.com/ianhan/sanity-plugin-art-grid/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ianhan/sanity-plugin-art-grid.git"
+  },
+  "license": "MIT",
+  "author": "Ian Hansson",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "demo": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0"
+  },
+  "peerDependencies": {
+    "@sanity/ui": "^4",
+    "react": ">=18",
+    "sanity": "^6",
+    "styled-components": "^6.1"
+  },
+  "peerDependenciesMeta": {
+    "@sanity/ui": {
+      "optional": true
+    },
+    "sanity": {
+      "optional": true
+    },
+    "styled-components": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@9.12.3",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sanity/ui": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "sanity": "^6",
+    "styled-components": "^6",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
