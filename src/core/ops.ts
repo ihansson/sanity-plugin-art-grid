@@ -1,10 +1,5 @@
 import { normalisePlacement } from "./layout";
-import type {
-  ArtGridTileLayout,
-  BreakpointName,
-  GridPlacement,
-  ResolvedPlacement,
-} from "./types";
+import type { ArtGridTileLayout, BreakpointName, GridPlacement, ResolvedPlacement } from "./types";
 
 /** An edit the layout editor wants to make. Studio turns these into patches. */
 export type LayoutOp =

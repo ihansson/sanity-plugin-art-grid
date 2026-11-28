@@ -22,8 +22,10 @@ export interface ArtGridTileInfo {
   placements: Record<BreakpointName, ResolvedPlacement>;
 }
 
-export interface ArtGridProps<Tile extends ArtGridTileBase = ArtGridTileBase>
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface ArtGridProps<Tile extends ArtGridTileBase = ArtGridTileBase> extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
   value: ArtGridValue<Tile> | null | undefined;
   /** Renders a tile's content. The wrapper that places it on the grid is handled for you. */
   renderTile: (tile: Tile, info: ArtGridTileInfo) => ReactNode;
