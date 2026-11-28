@@ -40,6 +40,12 @@ describe("normalisePlacement", () => {
     expect(p.align).toBe("stretch");
     expect(p.justify).toBe("end");
   });
+
+  it("reads tokens carrying Visual Editing stega characters", () => {
+    const stega = "center\u200B\u200C\u200D\uFEFF\u200B";
+    expect(normalisePlacement({ col: 1, row: 1, colSpan: 1, rowSpan: 1, align: stega as never }, 12))
+      .toMatchObject({ align: "center" });
+  });
 });
 
 describe("rectsOverlap", () => {

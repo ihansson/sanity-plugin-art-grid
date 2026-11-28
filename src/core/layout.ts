@@ -316,7 +316,9 @@ function basePlacement(rect: Rect): ResolvedPlacement {
 }
 
 function alignToken(value: unknown): AlignToken {
-  return ALIGN_TOKENS.includes(value as AlignToken) ? (value as AlignToken) : "stretch";
+  // Visual Editing may append invisible stega characters to strings; tokens are plain a-z.
+  const token = typeof value === "string" ? value.replace(/[^a-z]/g, "") : "";
+  return ALIGN_TOKENS.includes(token as AlignToken) ? (token as AlignToken) : "stretch";
 }
 
 function int(value: unknown, fallback: number): number {
