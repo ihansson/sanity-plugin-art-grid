@@ -1,4 +1,5 @@
-dist
-demo/dist
+.studio
 coverage
+demo/dist
+dist
 pnpm-lock.yaml

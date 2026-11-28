@@ -18,5 +18,6 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["src", "test", "demo", "*.config.ts"]
+  "include": ["src", "test", "demo", "*.config.ts"],
+  "exclude": [".studio"]
 }
