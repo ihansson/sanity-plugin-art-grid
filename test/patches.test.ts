@@ -90,8 +90,18 @@ describe("opToPatches", () => {
 });
 
 describe("tile labels and thumbnails", () => {
-  it("prefers common text fields, then image alt text", () => {
+  it("prefers common text fields, then Portable Text and image alt text", () => {
     expect(guessTileLabel({ heading: "  Hello " })).toBe("Hello");
+    expect(
+      guessTileLabel({
+        body: [
+          {
+            _type: "block",
+            children: [{ _type: "span", text: "Rich " }, { text: "editorial copy" }],
+          },
+        ],
+      }),
+    ).toBe("Rich editorial copy");
     expect(guessTileLabel({ image: { alt: "A cat" } })).toBe("A cat");
     expect(guessTileLabel({ count: 3 })).toBeUndefined();
   });
@@ -106,6 +116,18 @@ describe("tile labels and thumbnails", () => {
     ).toBe(
       "https://cdn.sanity.io/images/proj/production/abc123-1200x800.jpg?w=480&fit=max&auto=format",
     );
+    expect(
+      tileThumbnail(
+        { gallery: [{ asset: { _ref: "image-xyz789-800x600-webp" } }] },
+        "proj",
+        "production",
+      ),
+    ).toBe(
+      "https://cdn.sanity.io/images/proj/production/xyz789-800x600.webp?w=480&fit=max&auto=format",
+    );
+    expect(
+      tileThumbnail({ image: { asset: { _ref: "image-abc123-1200x800-jpg" } } }, "", "prod"),
+    ).toBeUndefined();
     expect(tileThumbnail({ file: { asset: { _ref: "file-x-pdf" } } }, "p", "d")).toBeUndefined();
   });
 });

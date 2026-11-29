@@ -191,10 +191,22 @@ export function ArtGridEditor({
 
   const onTileKey = (event: KeyboardEvent, tile: ResolvedTile) => {
     if (event.key === "Escape") return setSelected(null);
-    const delta = ARROWS[event.key];
-    if (!delta || readOnly) return;
-    event.preventDefault();
+    if (readOnly) return;
     const p = tile.placement;
+    if ((event.key === "Backspace" || event.key === "Delete") && !tile.auto) {
+      event.preventDefault();
+      onOp({ type: "reset", key: tile.key, breakpoint });
+      return;
+    }
+    if (event.key === "[" || event.key === "]") {
+      event.preventDefault();
+      const layer = clamp(p.layer + (event.key === "]" ? 1 : -1), 0, MAX_LAYER);
+      if (layer !== p.layer) place(tile.key, { ...p, layer });
+      return;
+    }
+    const delta = ARROWS[event.key];
+    if (!delta) return;
+    event.preventDefault();
     const next = event.shiftKey
       ? resizePlacement(p, p.col + p.colSpan - 1 + delta[0], p.row + p.rowSpan - 1 + delta[1], cols)
       : movePlacement(p, p.col + delta[0], p.row + delta[1], cols);
