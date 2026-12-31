@@ -24,18 +24,14 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "import": "./dist/react.js",
-      "require": "./dist/react.cjs"
+      "default": "./dist/react.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -53,18 +49,16 @@
     "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "dependencies": {
-    "@sanity/icons": "^5.4.0"
+    "@sanity/icons": "^5.4.0",
+    "@sanity/ui": "^4"
   },
   "peerDependencies": {
-    "@sanity/ui": "^4",
-    "react": ">=18",
-    "sanity": "^6",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
     "styled-components": "^6.1"
   },
   "peerDependenciesMeta": {
-    "@sanity/ui": {
-      "optional": true
-    },
     "sanity": {
       "optional": true
     },
@@ -73,7 +67,7 @@
     }
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "publishConfig": {
     "access": "public"
@@ -81,7 +75,6 @@
   "packageManager": "pnpm@9.12.3",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@sanity/ui": "^4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "22",
@@ -93,10 +86,10 @@
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
-    "react": "^19.2",
-    "react-dom": "^19.2",
-    "sanity": "^6",
-    "styled-components": "^6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "tsup": "^9.0.0",
     "typescript": "~6.0",
     "typescript-eslint": "^8.74.0",
