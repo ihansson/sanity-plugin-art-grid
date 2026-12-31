@@ -16,7 +16,7 @@ Campaign pages rarely want a uniform stack of cards. Designers want a wide image
 npm install @ihansson/sanity-plugin-art-grid
 ```
 
-Sanity Studio v6 is required (`sanity`, `@sanity/ui` and `styled-components` are peers). The `./react` entry only needs React 18 or 19, so a Next.js app can render the grid without installing Studio.
+Sanity Studio v6 (6.27 or later) or v7 is required (`sanity` and `styled-components` are peers), with Node.js 22.12 or later. The `./react` entry only needs React 19.2.2 or later, so a Next.js app can render the grid without installing Studio.
 
 ## Studio
 
